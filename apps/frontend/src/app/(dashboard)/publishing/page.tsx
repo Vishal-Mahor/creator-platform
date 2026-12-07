@@ -89,7 +89,10 @@ export default function PublishingPage() {
                       {j.externalPostId && <p className="mt-0.5 text-xs text-muted-foreground">Post ID {j.externalPostId}</p>}
                     </td>
                     <td className="py-3 pr-4"><PlatformLabel platform={j.platform} /></td>
-                    <td className="py-3 pr-4"><StatusBadge status={j.status} /></td>
+                    <td className="py-3 pr-4">
+                      <StatusBadge status={j.status} />
+                      {j.dryRun && <span className="ml-2 text-xs text-muted-foreground" title="Nothing was posted to the platform">dry run</span>}
+                    </td>
                     <td className="py-3 pr-4">{j.attempts}</td>
                     <td className="py-3 pr-4 text-muted-foreground">{relativeTime(j.updatedAt)}</td>
                     <td className="py-3">

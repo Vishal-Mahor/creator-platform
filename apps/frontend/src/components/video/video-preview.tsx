@@ -4,10 +4,10 @@ import { cn, formatDuration } from "@/lib/utils";
 import type { Video } from "@/types";
 
 /** 9:16 preview. Mock mode shows a placeholder; real mode streams from the backend (Range supported). */
-export function VideoPreview({ video, className }: { video: Pick<Video, "id" | "title" | "durationSeconds" | "status">; className?: string }) {
+export function VideoPreview({ video, className }: { video: Pick<Video, "id" | "title" | "durationSeconds" | "status" | "hasMedia">; className?: string }) {
   return (
     <div className={cn("relative aspect-[9/16] w-full overflow-hidden rounded-lg border border-border bg-gradient-to-b from-primary/30 via-background to-background", className)}>
-      {!USE_MOCKS && video.status === "ready" ? (
+      {!USE_MOCKS && video.status === "ready" && video.hasMedia ? (
         <video className="h-full w-full object-cover" controls preload="metadata" src={`${API_BASE_URL}/videos/${video.id}/stream`} />
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-3 p-4 text-center">

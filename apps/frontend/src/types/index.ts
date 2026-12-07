@@ -50,6 +50,8 @@ export interface Video {
   status: VideoStatus;
   progress: number; // 0..100
   durationSeconds?: number;
+  /** True once a real video file exists. Placeholder renders have none. */
+  hasMedia?: boolean;
   createdAt: string;
 }
 
@@ -105,6 +107,8 @@ export interface PublishingJob {
   attempts: number;
   externalPostId?: string;
   errorMessage?: string;
+  /** True when nothing was really posted (no platform adapter yet). */
+  dryRun?: boolean;
   publishedAt?: string;
   updatedAt: string;
 }

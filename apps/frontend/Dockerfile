@@ -15,9 +15,9 @@ COPY --from=deps /repo/apps/frontend/node_modules ./apps/frontend/node_modules
 COPY package.json pnpm-workspace.yaml ./
 COPY apps/frontend apps/frontend
 ARG NEXT_PUBLIC_USE_MOCKS=true
-ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
+ARG BACKEND_INTERNAL_URL=http://backend:8000
 ENV NEXT_PUBLIC_USE_MOCKS=$NEXT_PUBLIC_USE_MOCKS \
-    NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL \
+    BACKEND_INTERNAL_URL=$BACKEND_INTERNAL_URL \
     NEXT_TELEMETRY_DISABLED=1
 RUN pnpm --filter creator-frontend build
 
